@@ -1,0 +1,1464 @@
+
+/* =====================================================
+   NEXORA — COMPLETE WEBSITE STYLESHEET
+   Midnight Navy: #101C2C
+   Deep Teal:     #183B45
+   Silver Blue:   #8CA9B8
+   Soft White:    #F4F6F8
+===================================================== */
+
+/* -------------------- GLOBAL -------------------- */
+
+:root {
+    --navy: #101C2C;
+    --teal: #183B45;
+    --silver: #8CA9B8;
+    --silver-light: #B5CCD7;
+    --soft-white: #F4F6F8;
+    --white: #FFFFFF;
+    --text: #263746;
+    --muted: #71818D;
+    --border: #DCE7EC;
+    --surface: #FAFCFD;
+    --success: #287A58;
+    --danger: #B64B4B;
+    --shadow: 0 10px 30px rgba(16, 28, 44, 0.07);
+    --radius: 13px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--soft-white);
+    color: var(--text);
+}
+
+#root {
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+input,
+textarea,
+select {
+    max-width: 100%;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* -------------------- NAVBAR -------------------- */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    padding: 12px 6%;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(140, 169, 184, 0.17);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 60px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.brand-name {
+    color: var(--soft-white);
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #E3EBEF;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active:not(.nav-register) {
+    color: var(--silver-light);
+}
+
+.nav-links .nav-register {
+    padding: 12px 21px;
+    background: var(--teal);
+    color: var(--white);
+    border: 1px solid var(--silver);
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.nav-links .nav-register:hover,
+.nav-links .nav-register.active {
+    background: var(--silver);
+    color: var(--navy);
+}
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+    width: 43px;
+    height: 40px;
+    padding: 8px;
+    background: transparent;
+    border: 1px solid rgba(140, 169, 184, 0.5);
+    border-radius: 7px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    background: var(--soft-white);
+    border-radius: 3px;
+}
+
+/* -------------------- GENERAL BUTTONS -------------------- */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.btn-primary {
+    background: var(--silver);
+    color: var(--navy);
+    border: 1px solid var(--silver);
+}
+
+.btn-primary:hover {
+    background: var(--silver-light);
+    border-color: var(--silver-light);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--silver);
+}
+
+.btn-secondary:hover {
+    background: rgba(140, 169, 184, 0.14);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   HOME PAGE
+===================================================== */
+
+.home-page {
+    width: 100%;
+    overflow: hidden;
+    background: var(--soft-white);
+}
+
+/* Hero */
+
+.nexora-hero {
+    position: relative;
+    min-height: 570px;
+    padding: 75px 7%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 78% 45%,
+            rgba(23, 73, 208, 0.371),
+            transparent 34%
+        ),
+        linear-gradient(120deg, var(--navy), var(--teal));
+}
+
+.nexora-hero-layout {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.nexora-hero-copy {
+    max-width: 700px;
+}
+
+.nexora-hero-tag {
+    display: inline-block;
+    margin-bottom: 23px;
+    color: var(--silver-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.nexora-hero-copy h1 {
+    margin-bottom: 23px;
+    color: var(--soft-white);
+    font-size: clamp(39px, 5vw, 65px);
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+
+.nexora-hero-copy h1 span {
+    display: block;
+    color: #A9C8D8;
+}
+
+.nexora-hero-copy > p {
+    max-width: 590px;
+    color: #D0DEE5;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.nexora-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+.nexora-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 34px;
+    color: #B7CBD5;
+    font-size: 13px;
+}
+
+.nexora-hero-note span {
+    display: inline-block;
+    width: 35px;
+    height: 2px;
+    background: var(--silver);
+}
+
+/* Hero logo */
+
+.nexora-hero-art {
+    position: relative;
+    min-width: 0;
+    min-height: 390px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.nexora-art-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(72, 57, 233, 0.504);
+    filter: blur(65px);
+}
+
+.nexora-logo-frame {
+    position: relative;
+    z-index: 2;
+    width: min(300px, 75%);
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nexora-logo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(70, 173, 252, 0.559));
+}
+
+.nexora-art-caption {
+    position: relative;
+    z-index: 2;
+    margin-top: 15px;
+    color: #abdef8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* Features */
+
+.nexora-features {
+    padding: 85px 7%;
+    background: rgba(143, 226, 244, 0.321);
+}
+
+.nexora-features-heading {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.nexora-features-heading > span {
+    color: #527C91;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nexora-features-heading h2 {
+    margin: 15px 0;
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 38px);
+}
+
+.nexora-features-heading p {
+    color: rgba(55, 148, 235, 0.753);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.nexora-feature-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.nexora-feature-card {
+    padding: 34px 29px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 25px rgba(62, 139, 240, 0.615);
+    transition: 0.3s ease;
+}
+
+.nexora-feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--silver);
+    box-shadow: var(--shadow);
+}
+
+.nexora-feature-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #91d3f0;
+    color: var(--teal);
+    border-radius: 12px;
+    font-size: 27px;
+}
+
+.nexora-feature-card h3 {
+    margin-bottom: 13px;
+    color: rgb(14, 14, 225);
+    font-size: 18px;
+}
+
+.nexora-feature-card p {
+    color:#03141b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   BROWSE JOBS
+===================================================== */
+
+.nexora-jobs-page {
+    min-height: 100vh;
+    background: var(--soft-white);
+    color: var(--text);
+}
+
+/* Compact introduction */
+
+.nexora-jobs-page .jobs-hero {
+    padding: 43px 7% 48px;
+    background:
+        radial-gradient(
+            circle at 85% 40%,
+            rgba(121, 202, 243, 0.17),
+            transparent 35%
+        ),
+        linear-gradient(110deg, var(--navy), var(--teal));
+}
+
+.nexora-jobs-page .jobs-hero-content {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.nexora-jobs-page .jobs-eyebrow {
+    color: var(--silver-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nexora-jobs-page .jobs-hero h1 {
+    margin: 13px 0 10px;
+    color: var(--soft-white);
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.nexora-jobs-page .jobs-hero h1 span {
+    color: #A9C8D8;
+}
+
+.nexora-jobs-page .jobs-hero-content > p {
+    max-width: 650px;
+    color: #D0DEE5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.nexora-jobs-page .jobs-stat {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 19px;
+    color: #d1d9dd;
+    font-size: 13px;
+}
+
+.nexora-jobs-page .jobs-stat strong {
+    color: #A9C8D8;
+    font-size: 25px;
+}
+
+/* Search area */
+
+.nexora-jobs-page .jobs-search-section {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: -1px auto 0;
+    padding: 25px 25px 0;
+}
+
+.nexora-jobs-page .jobs-search-box {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    align-items: end;
+    gap: 16px;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 7px 22px rgba(16, 28, 44, 0.07);
+}
+
+.nexora-jobs-page .jobs-search-field {
+    min-width: 0;
+}
+
+.nexora-jobs-page .jobs-search-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.nexora-jobs-page .jobs-search-field input {
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.nexora-jobs-page .jobs-search-field input:focus {
+    outline: none;
+    border-color: var(--silver);
+    box-shadow: 0 0 0 3px rgba(140, 169, 184, 0.15);
+}
+
+.nexora-jobs-page .jobs-search-button {
+    min-height: 45px;
+    padding: 0 22px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.nexora-jobs-page .jobs-search-button:hover {
+    background: var(--navy);
+}
+
+/* Job listings */
+
+.nexora-jobs-page .jobs-listing-section {
+    max-width: 1300px;
+    margin: auto;
+    padding: 48px 30px 80px;
+}
+
+.nexora-jobs-page .jobs-listing-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.nexora-jobs-page .jobs-section-tag {
+    color: #527C91;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.nexora-jobs-page .jobs-listing-heading h2 {
+    margin-top: 8px;
+    color: var(--navy);
+    font-size: 29px;
+}
+
+.nexora-jobs-page .jobs-result-count {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Job cards */
+
+.nexora-jobs-page .nexora-jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.nexora-jobs-page .nexora-job-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(16, 28, 44, 0.045);
+    transition: 0.25s ease;
+}
+
+.nexora-jobs-page .nexora-job-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--silver);
+    box-shadow: var(--shadow);
+}
+
+.nexora-jobs-page .job-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.nexora-jobs-page .company-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #95cae1;
+    color: var(--teal);
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nexora-jobs-page .job-type-badge {
+    padding: 7px 12px;
+    background: #d0eefb;
+    color: var(--teal);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nexora-jobs-page .nexora-job-card h3 {
+    margin-bottom: 7px;
+    color: var(--navy);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+.nexora-jobs-page .job-company-name {
+    color: #527C91;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nexora-jobs-page .job-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 20px;
+    margin: 19px 0;
+}
+
+.nexora-jobs-page .job-details > span {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.nexora-jobs-page .job-detail-icon {
+    margin-right: 6px;
+    color: #527C91;
+    font-weight: 700;
+}
+
+.nexora-jobs-page .job-description {
+    padding: 16px 0;
+    border-top: 1px solid #E8EEF1;
+    border-bottom: 1px solid #E8EEF1;
+}
+
+.nexora-jobs-page .job-description h4 {
+    margin-bottom: 8px;
+    color: var(--teal);
+    font-size: 14px;
+}
+
+.nexora-jobs-page .job-description p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.nexora-jobs-page .job-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.nexora-jobs-page .job-card-footer > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.nexora-jobs-page .job-apply-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.nexora-jobs-page .job-apply-button:hover {
+    background: var(--navy);
+    transform: translateY(-2px);
+}
+
+/* Loading, error and empty messages */
+
+.nexora-jobs-page .jobs-message {
+    margin: 20px 0;
+    padding: 22px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #527C91;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.nexora-jobs-page .jobs-error {
+    color: var(--danger);
+    border-color: #E8CACA;
+}
+
+/* =====================================================
+   LOGIN, REGISTER, POST JOB AND APPLY JOB
+===================================================== */
+
+.auth-page {
+    min-height: calc(100vh - 84px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 55px 20px;
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(140, 169, 184, 0.18),
+            transparent 35%
+        ),
+        var(--soft-white);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 470px;
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(16, 28, 44, 0.08);
+}
+
+.auth-card h2 {
+    margin-bottom: 10px;
+    color: var(--navy);
+    text-align: center;
+    font-size: 27px;
+}
+
+.auth-card > p {
+    margin-bottom: 22px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-card label {
+    margin-top: 5px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid #D5E0E5;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.auth-card input,
+.auth-card select {
+    min-height: 46px;
+}
+
+.auth-card textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    outline: none;
+    border-color: var(--silver);
+    box-shadow: 0 0 0 3px rgba(140, 169, 184, 0.16);
+}
+
+.auth-card input::placeholder,
+.auth-card textarea::placeholder {
+    color: #9AA9B2;
+}
+
+.auth-card input[type="file"] {
+    padding: 10px;
+    background: #F2F6F8;
+    border: 1px dashed var(--silver);
+    cursor: pointer;
+}
+
+.auth-card form > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.auth-card button {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 12px;
+    padding: 13px 18px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.auth-card button:hover:not(:disabled) {
+    background: var(--navy);
+    transform: translateY(-1px);
+}
+
+.auth-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.auth-card a {
+    color: var(--teal);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-card a:hover {
+    color: #527C91;
+    text-decoration: underline;
+}
+
+/* Wider cards for longer forms */
+
+.auth-card:has(textarea) {
+    max-width: 650px;
+}
+
+/* =====================================================
+   DASHBOARDS
+===================================================== */
+
+.dashboard {
+    min-height: calc(100vh - 84px);
+    padding: 55px 7% 80px;
+    background: var(--soft-white);
+}
+
+.dashboard > h2 {
+    margin-bottom: 12px;
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 34px);
+}
+
+.dashboard > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dashboard > h3 {
+    margin-top: 35px;
+    margin-bottom: 18px;
+    color: var(--teal);
+    font-size: 21px;
+}
+
+.dashboard > .btn-primary {
+    display: inline-flex;
+    margin-top: 20px;
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+}
+
+.dashboard > .btn-primary:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+/* Application card grid */
+
+.jobs-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.job-card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(16, 28, 44, 0.05);
+    transition: 0.25s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--silver);
+    box-shadow: var(--shadow);
+}
+
+.job-card h3 {
+    margin-bottom: 16px;
+    color: var(--navy);
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.job-card p {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.job-card p strong {
+    color: var(--teal);
+}
+
+.job-card a {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.job-card a:hover {
+    color: #527C91;
+    text-decoration: underline;
+}
+
+/* Recruiter status selector */
+
+.job-card label {
+    display: block;
+    margin: 17px 0 8px;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.job-card select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.job-card select:focus {
+    outline: none;
+    border-color: var(--silver);
+    box-shadow: 0 0 0 3px rgba(140, 169, 184, 0.15);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — TABLETS
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .nexora-hero {
+        padding: 65px 5%;
+    }
+
+    .nexora-hero-layout {
+        gap: 25px;
+    }
+
+    .nexora-logo-frame {
+        width: 250px;
+        height: 250px;
+    }
+
+    .nexora-feature-grid {
+        gap: 17px;
+    }
+
+    .nexora-feature-card {
+        padding: 27px 22px;
+    }
+
+    .nexora-jobs-page .nexora-jobs-grid {
+        gap: 17px;
+    }
+
+    .dashboard {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — MOBILE MENU AND TABLET
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 10px 5%;
+    }
+
+    .nav-container {
+        position: relative;
+        min-height: 55px;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+        object-fit: cover;
+        border-radius: 60%;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .menu-toggle {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: -5.6%;
+        right: -5.6%;
+        padding: 13px 5% 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--navy);
+        border-top: 1px solid rgba(140, 169, 184, 0.2);
+        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-links.menu-open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 14px 8px;
+        font-size: 14px;
+    }
+
+    .nav-links .nav-register {
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    /* Home */
+
+    .nexora-hero {
+        min-height: auto;
+        padding: 65px 6% 50px;
+    }
+
+    .nexora-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        text-align: center;
+    }
+
+    .nexora-hero-copy {
+        margin: auto;
+    }
+
+    .nexora-hero-copy > p {
+        margin: auto;
+    }
+
+    .nexora-hero-buttons,
+    .nexora-hero-note {
+        justify-content: center;
+    }
+
+    .nexora-hero-art {
+        min-height: 330px;
+    }
+
+    .nexora-logo-frame {
+        width: 240px;
+        height: 240px;
+    }
+
+    .nexora-features {
+        padding: 65px 6%;
+    }
+
+    .nexora-feature-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+    }
+
+    /* Browse jobs */
+
+    .nexora-jobs-page .jobs-search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nexora-jobs-page .jobs-search-button {
+        grid-column: 1 / -1;
+    }
+
+    .nexora-jobs-page .nexora-jobs-grid {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        margin: auto;
+    }
+
+    .nexora-jobs-page .jobs-listing-section {
+        padding-top: 40px;
+    }
+
+    /* Dashboards */
+
+    .jobs-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — SMALL PHONES
+===================================================== */
+
+@media (max-width: 550px) {
+
+    /* Navbar */
+
+    .navbar {
+        padding: 9px 5%;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    /* Home */
+
+    .nexora-hero {
+        padding: 53px 22px 40px;
+    }
+
+    .nexora-hero-tag {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .nexora-hero-copy h1 {
+        font-size: clamp(34px, 9vw, 43px);
+        letter-spacing: -0.8px;
+    }
+
+    .nexora-hero-copy > p {
+        font-size: 14px;
+    }
+
+    .nexora-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .nexora-hero-buttons a {
+        width: 100%;
+    }
+
+    .nexora-hero-note {
+        font-size: 12px;
+    }
+
+    .nexora-hero-art {
+        min-height: 270px;
+    }
+
+    .nexora-logo-frame {
+        width: 205px;
+        height: 205px;
+    }
+
+    .nexora-art-caption {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .nexora-features {
+        padding: 55px 20px;
+    }
+
+    .nexora-features-heading {
+        margin-bottom: 30px;
+    }
+
+    .nexora-features-heading h2 {
+        font-size: 27px;
+    }
+
+    .nexora-feature-card {
+        padding: 25px 22px;
+    }
+
+    /* Browse jobs */
+
+    .nexora-jobs-page .jobs-hero {
+        padding: 38px 22px 35px;
+    }
+
+    .nexora-jobs-page .jobs-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .nexora-jobs-page .jobs-hero h1 {
+        font-size: 32px;
+    }
+
+    .nexora-jobs-page .jobs-hero-content > p {
+        font-size: 13px;
+    }
+
+    .nexora-jobs-page .jobs-search-section {
+        padding: 20px 15px 0;
+    }
+
+    .nexora-jobs-page .jobs-search-box {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .nexora-jobs-page .jobs-search-button {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .nexora-jobs-page .jobs-listing-section {
+        padding: 35px 16px 55px;
+    }
+
+    .nexora-jobs-page .jobs-listing-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .nexora-jobs-page .jobs-listing-heading h2 {
+        font-size: 25px;
+    }
+
+    .nexora-jobs-page .nexora-job-card {
+        padding: 21px;
+    }
+
+    .nexora-jobs-page .nexora-job-card h3 {
+        font-size: 18px;
+    }
+
+    .nexora-jobs-page .job-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    /* Forms */
+
+    .auth-page {
+        min-height: calc(100vh - 65px);
+        padding: 30px 15px;
+    }
+
+    .auth-card {
+        padding: 28px 21px;
+        border-radius: 12px;
+    }
+
+    .auth-card h2 {
+        font-size: 24px;
+    }
+
+    .auth-card:has(textarea) {
+        padding: 25px 18px;
+    }
+
+    /* Dashboards */
+
+    .dashboard {
+        padding: 35px 18px 55px;
+    }
+
+    .dashboard > h2 {
+        font-size: 26px;
+    }
+
+    .dashboard > h3 {
+        font-size: 19px;
+    }
+
+    .job-card {
+        padding: 21px;
+    }
+
+    .jobs-container {
+        gap: 16px;
+    }
+}
+
+/* =====================================================
+   EXTRA SMALL SCREENS
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .nexora-hero-copy h1 {
+        font-size: 31px;
+    }
+
+    .nexora-jobs-page .jobs-hero h1 {
+        font-size: 28px;
+    }
+
+    .auth-card {
+        padding: 23px 16px;
+    }
+    /* Subtle colour for Career Features section */
+.nexora-features {
+    background: linear-gradient(
+        135deg,
+        #95ccec,
+        #f4f6f8,
+        #e5eef2
+    );
+    }
+
+.nexora-feature-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #edf4f7
+    );
+    border: 1px solid #d5e2e9;
+    box-shadow: 0 8px 24px rgba(16, 28, 44, 0.06);
+    transition: all 0.3s ease;
+    }
+
+.nexora-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #8ca9b8;
+    box-shadow: 0 12px 28px rgba(24, 59, 69, 0.12);
+    }
+
+.nexora-feature-icon {
+    background: #dceaf0;
+    color: #183b45;
+    }
+}
