@@ -1,11 +1,15 @@
 
 const mongoose = require("mongoose");
+const dns = require("dns");
+
+// Use Google DNS for MongoDB Atlas
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const connectDB = async () => {
     try {
-        await mongoose.connect("mongodb://127.0.0.1:27017/job_portal");
+        await mongoose.connect(process.env.MONGO_URI);
 
-        console.log("MongoDB connected successfully!");
+        console.log("MongoDB Atlas connected successfully!");
     } catch (error) {
         console.error("MongoDB connection failed:", error.message);
         process.exit(1);
