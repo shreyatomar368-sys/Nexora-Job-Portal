@@ -20,6 +20,11 @@ function ApplyJob() {
             return;
         }
 
+        if (resume.size > 5 * 1024 * 1024) {
+            setMessage("Resume must be smaller than 5 MB");
+            return;
+        }
+
         const formData = new FormData();
 
         formData.append("jobId", id);
@@ -43,9 +48,11 @@ function ApplyJob() {
             }, 1500);
 
         } catch (error) {
+            console.error("Application Error:", error);
+
             setMessage(
                 error.response?.data?.message ||
-                "Application submission failed"
+                "Application submission failed. Please try again."
             );
         } finally {
             setLoading(false);
@@ -57,35 +64,49 @@ function ApplyJob() {
             <div className="auth-card">
 
                 <h2>Apply for Job</h2>
-                <p>Complete the form below to submit your application.</p>
+
+                <p>
+                    Complete the form below to submit your application.
+                </p>
 
                 {message && (
-                    <p style={{ textAlign: "center" }}>
+                    <p style={{ textAlign: "center" }} role="alert">
                         {message}
                     </p>
                 )}
 
                 <form onSubmit={handleSubmit}>
 
-                    <label>Cover Letter</label>
+                    <label htmlFor="coverLetter">
+                        Cover Letter
+                    </label>
 
                     <textarea
+                        id="coverLetter"
+                        name="coverLetter"
                         placeholder="Introduce yourself and explain why you are suitable for this job."
                         value={coverLetter}
                         onChange={(e) => setCoverLetter(e.target.value)}
                         rows="6"
                     />
 
-                    <label>Upload Your Resume</label>
+                    <label htmlFor="resume">
+                        Upload Your Resume
+                    </label>
 
                     <input
+                        id="resume"
+                        name="resume"
                         type="file"
                         accept=".pdf,.doc,.docx"
-                        onChange={(e) => setResume(e.target.files[0])}
+                        onChange={(e) => setResume(e.target.files[0] || null)}
                         required
                     />
 
-                    <p>Accepted formats: PDF, DOC, DOCX. Maximum size: 5 MB.</p>
+                    <p>
+                        Accepted formats: PDF, DOC, DOCX.
+                        Maximum size: 5 MB.
+                    </p>
 
                     <button type="submit" disabled={loading}>
                         {loading ? "Submitting..." : "Submit Application"}
