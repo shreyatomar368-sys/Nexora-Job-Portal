@@ -1,11 +1,19 @@
 
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 
-// Storage configuration
+// Create the uploads folder automatically if it does not exist
+const uploadDirectory = path.join(__dirname, "..", "uploads");
+
+if (!fs.existsSync(uploadDirectory)) {
+    fs.mkdirSync(uploadDirectory, { recursive: true });
+}
+
+// Configure where uploaded resumes will be stored
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
-        cb(null, "uploads/");
+        cb(null, uploadDirectory);
     },
 
     filename: (req, file, cb) => {
@@ -19,7 +27,6 @@ const storage = multer.diskStorage({
 // Allow PDF and Word documents
 const fileFilter = (req, file, cb) => {
     const allowedExtensions = [".pdf", ".doc", ".docx"];
-
     const extension = path.extname(file.originalname).toLowerCase();
 
     if (allowedExtensions.includes(extension)) {
