@@ -18,6 +18,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Connect MongoDB
+connectDB();
+
 // Serve uploaded resumes
 app.use(
     "/uploads",
@@ -31,25 +34,12 @@ app.use("/api/applications", applicationRoutes);
 
 // Home route
 app.get("/", (req, res) => {
-    res.send("Nexora Job Portal Backend is running!");
+    res.send("Job Portal Backend is running!");
 });
 
-// Start server after MongoDB connects
+// Start Server
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-    try {
-        console.log("Connecting to MongoDB Atlas...");
-
-        await connectDB();
-
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
-};
-
-startServer();
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
